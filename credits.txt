@@ -2,7 +2,7 @@ Credits:
 	Game Director: Nichelbichel
 	Coding: SartorialDragon, sekelsta
 	Artwork: Artemisia, Nichelbichel
-	Story Design: Artemisia, Nichelbichel, SartorialDragon, sekelsta
+	Story Design: Artemisia, Nichelbichel, SartorialDragon
 	Script Writing: Artemisia
 	Voiceacting: Artemisia
 	

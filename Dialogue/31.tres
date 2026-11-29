@@ -7,5 +7,5 @@
 script = ExtResource("1_guwpo")
 id = "31"
 speaker = "Echo"
-text = "What are...? Oh. Hoofprints! Everything smells ashen, but I know their shape. He was here. He went this way! I have to.... keep going."
+text = "What are...? Oh. Hoofprints! Everything smells ashen and gray, but I know their shape. He was here. He went this way! I have to.... keep going."
 vc_file = ExtResource("2_jijct")
