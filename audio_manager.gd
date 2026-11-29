@@ -8,7 +8,11 @@ var special: bool = false
 
 @export var music: Node
 @export var sfx: Node
-@export var va: Node
+
+
+func _ready() -> void:
+	#DialogueManager.dialogue_started.connect(start_va)
+	pass
 
 
 func play_music(audio_name: String, from_position: float):
@@ -42,7 +46,7 @@ func fade_out_music():
 			#await get_tree().create_timer(0.01).timeout
 	active_music_stream.stop()
 	active_music_stream = null
-	print("old music is dead")
+	#print("old music is dead")
 	
 
 func fade_in_music():
@@ -63,4 +67,4 @@ func fade_out_and_in_music():
 			#await get_tree().create_timer(0.01).timeout
 		active_music_stream.stop()
 		active_music_stream = null
-		print("old music is dead, long live new music")
+		#print("old music is dead, long live new music")

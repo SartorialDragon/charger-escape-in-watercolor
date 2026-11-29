@@ -91,19 +91,24 @@ func _on_music_volume_set(value: float):
 	Global.music_volume = value
 	Global.music_volume_changed.emit()
 	
-	
-func _on_voice_volume_set(value: float):
-	if not $Voice.playing:
+func _on_voice_slider_drag_started() -> void:
+	if not $Voice.playing and not DialogueManager.voice_is_active:
 		$Voice.play()
+
+
+func _on_voice_volume_set(value: float):
 	var bus_index = AudioServer.get_bus_index("VA")
 	AudioServer.set_bus_volume_db(bus_index, linear_to_db(value))
 	Global.voice_volume = value
 	#Global.voice_volume_changed.emit()
 
 
-func _on_sfx_volume_set(value: float):
+func _on_sfx_slider_drag_started() -> void:
 	if not $SFX.playing:
 		$SFX.play()
+
+
+func _on_sfx_volume_set(value: float):
 	var bus_index = AudioServer.get_bus_index("SFX")
 	AudioServer.set_bus_volume_db(bus_index, linear_to_db(value))
 	Global.sfx_volume = value

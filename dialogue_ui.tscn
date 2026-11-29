@@ -75,14 +75,18 @@ autowrap_mode = 2
 [node name="AdvanceDialogueButton" type="Button" parent="."]
 unique_name_in_owner = true
 z_index = 5
-offset_left = 1687.0
-offset_top = 998.99994
-offset_right = 1741.0
-offset_bottom = 1065.0
+offset_left = 1570.9999
+offset_top = 997.0
+offset_right = 1758.9999
+offset_bottom = 1063.0
 scale = Vector2(1.040005, 1.040005)
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_2x5cq")
 theme_override_font_sizes/font_size = 42
-text = " > "
+text = " SPACE > "
+
+[node name="VA" type="AudioStreamPlayer" parent="."]
+volume_db = 10.0
+bus = &"VA"
 
 [connection signal="pressed" from="AdvanceDialogueButton" to="." method="_on_advance_dialogue_button_pressed"]

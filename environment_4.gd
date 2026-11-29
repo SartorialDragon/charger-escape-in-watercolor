@@ -45,6 +45,8 @@ func _ready():
 	Global.player_start_position = Vector2(400, 750)
 	Global.sense_mode_changed.connect(sense_change)
 	Global.close_menu.connect(show_menu_button)
+	Global.idle_started.connect(start_hintsystem)
+	Global.idle_stopped.connect(reset_hintsystem)
 	#Global.music_volume_changed.connect(on_music_volume_changed)
 	Global.current_sense = Global.senses.SEE
 	_on_see_button_pressed()
@@ -367,3 +369,17 @@ func switch_scene():
 		await get_tree().create_timer(0.1).timeout
 	await get_tree().create_timer(1).timeout
 	get_tree().change_scene_to_file("res://environment_4.tscn")
+
+
+func start_hintsystem():
+	$HintTimer.start()
+	await $HintTimer.timeout
+	hint_system()
+
+
+func reset_hintsystem():
+	$HintTimer.stop()
+	
+	
+func hint_system():
+	Global.hint_needed.emit("Echo")

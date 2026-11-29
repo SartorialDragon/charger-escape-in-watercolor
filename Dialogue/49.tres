@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" load_steps=2 format=3 uid="uid://cq66bu5omxc73"]
+
+[ext_resource type="Script" path="res://dialogue_line.gd" id="1_xt5rb"]
+
+[resource]
+script = ExtResource("1_xt5rb")
+id = "49"
+speaker = "Echo"
+text = "I will need all my senses on this journey: sight, hearing and smell. I can focus on each separately. Right now, i need to open my eyes to see my surroundings."

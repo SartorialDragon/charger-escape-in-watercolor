@@ -6,6 +6,8 @@ signal visit_clue
 signal arrived
 signal sense_mode_changed
 
+signal idle_started
+signal idle_stopped
 signal hint_needed
 signal hint_done
 signal got_up
@@ -17,9 +19,9 @@ signal sfx_volume_changed
 
 
 var master_volume: float = 1.0
-var music_volume: float = 1.0
-var voice_volume: float = 1.0
-var sfx_volume: float = 1.0
+var music_volume: float = 0.9
+var voice_volume: float = 1.5
+var sfx_volume: float = 0.7
 
 var speed = 330
 
@@ -38,6 +40,8 @@ var current_sense: senses = senses.HEAR
 var clues_discovered = { # key needs to be identical with node name
 	"GetUp" : false,
 	"Echo" : false,
+	"TutorialOpenEyes": false,
+	"SenseTutorial" : false,
 	"Sight" : false,
 	"Hearing" : false,
 	"Scent" : false,
@@ -49,6 +53,7 @@ var clues_discovered = { # key needs to be identical with node name
 var clues_interacted = {
 	"GetUp" : false,
 	"Echo" : false,
+	"SenseTutorial" : false,
 	"Sight" : false,
 	"Hearing" : false,
 	"Scent" : false,

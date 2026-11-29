@@ -44,6 +44,8 @@ func _ready():
 	Global.game_started.connect(start_game)
 	Global.got_up.connect(	_on_get_up)
 	Global.close_menu.connect(show_menu_button)
+	Global.idle_started.connect(start_hintsystem)
+	Global.idle_stopped.connect(reset_hintsystem)
 	#Global.music_volume_changed.connect(on_music_volume_changed)
 	_on_hear_button_pressed()
 	show_menu()
@@ -108,11 +110,11 @@ func start_game():
 		A -= 0.1
 		$SwitchScreen/Panel.self_modulate = Color(0.0, 0.0, 0.0, A)
 		await get_tree().create_timer(0.1).timeout
-	
-	#await get_tree().create_timer(5).timeout
-	#if not Global.clues_interacted["Echo"]:
-		#Global.hint_needed.emit("Echo")
 	$SwitchScreen.hide()
+	if not Global.clues_discovered["Echo"]:
+		await get_tree().create_timer(10).timeout
+		if not Global.clues_discovered["Echo"]:
+			Global.hint_needed.emit("Echo")
 
 	
 func _on_get_up():
@@ -405,3 +407,15 @@ func update_sense():
 	for n in clues_on_screen:
 		if clues_discovered[n.name]:
 				n.show()
+
+
+func start_hintsystem():
+	$HintTimer.start()
+	await $HintTimer.timeout
+	hint_system()
+
+func reset_hintsystem():
+	$HintTimer.stop()
+	
+func hint_system():
+	Global.hint_needed.emit("Echo")
