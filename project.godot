@@ -13,6 +13,7 @@ config_version=5
 config/name="Red"
 run/main_scene="uid://dnwrm3qsnnl1y"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+run/max_fps=60
 boot_splash/image="uid://cqsrukeurxjlp"
 config/icon="uid://7yf7ni8ksp03"
 boot_splash/minimum_display_time=2000
