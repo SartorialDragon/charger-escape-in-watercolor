@@ -23,6 +23,7 @@ var clues_discovered = { # key needs to be identical with node name
 	"RockCluster1" : false,
 	"RockCluster2" : false,
 	"RockCluster3" : false,
+	"RockCluster4" : false,
 	"StallionScent" : false,
 	"RockSlide" : false,
 }
@@ -193,6 +194,23 @@ func _on_rock_cluster_3_pressed() -> void:
 			await Global.arrived
 			Global.player_POI_position = Global.POIs.ROCKCLUSTER_3
 			clues_interacted["RockCluster"] = true
+
+
+func _on_rock_cluster_4_pressed() -> void: # invisible POI on the ground
+	if Global.player_POI_position == Global.POIs.ROCKCLUSTER_4:
+		pass
+	elif Global.player_POI_position == Global.POIs.ROCKCLUSTER_1 or Global.player_POI_position == Global.POIs.ROCKCLUSTER_2 or Global.player_POI_position == Global.POIs.ROCKCLUSTER_3:
+		dialogue = "res://Dialogue/06_can't_reach.tres"
+		DialogueManager.start_dialogue(dialogue, 1)
+	else:
+		if Global.current_sense != Global.senses.SEE:
+			dialogue = "res://Dialogue/05_need_to_see.tres"
+			DialogueManager.start_dialogue(dialogue, 1)
+		else:
+			Global.new_poi = null
+			Global.visit_clue.emit(Vector2(%RockCluster.position.x +590, %RockCluster.position.y + 500))
+			await Global.arrived
+			Global.player_POI_position = Global.POIs.ROCKCLUSTER_4
 
 
 func _on_scent_pressed() -> void:

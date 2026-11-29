@@ -863,7 +863,7 @@ volume_db = -10.456
 bus = &"Music"
 
 [node name="HintTimer" type="Timer" parent="."]
-wait_time = 30.0
+wait_time = 60.0
 
 [connection signal="pressed" from="BackgroundLayers/Parallax2D2/Destroy0" to="." method="_on_destroy_0_pressed"]
 [connection signal="pressed" from="BackgroundLayers/Parallax2D2/Destroy1" to="." method="_on_destroy_1_pressed"]
