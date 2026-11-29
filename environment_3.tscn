@@ -605,10 +605,8 @@ stream = ExtResource("16_k56vb")
 volume_db = -10.455
 bus = &"Music"
 
-[node name="VAAudio" type="AudioStreamPlayer" parent="."]
-unique_name_in_owner = true
-stream = ExtResource("16_k56vb")
-bus = &"VA"
+[node name="HintTimer" type="Timer" parent="."]
+wait_time = 30.0
 
 [connection signal="pressed" from="BackgroundLayers/Parallax2D2/Scent0" to="." method="_on_scent_0_pressed"]
 [connection signal="pressed" from="BackgroundLayers/Parallax2D2/Scent1" to="." method="_on_scent_1_pressed"]

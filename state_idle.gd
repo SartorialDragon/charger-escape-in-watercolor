@@ -5,7 +5,9 @@ class_name HorseIdle
 func enter():
 	get_parent().get_parent().get_node("AnimatedSprite2D").play("idle")
 	#bored_timer() # this is only needed if idle animation variation gets implemented!
-	
+	if Global.clues_interacted["GetUp"]:
+		Global.idle_started.emit()
+
 
 #func bored_timer():
 	#await get_tree().create_timer(randi_range(2,5)).timeout
@@ -15,7 +17,7 @@ func enter():
 	
 	
 func exit():
-	pass
+	Global.idle_stopped.emit()
 	
 	
 func update(_delta):

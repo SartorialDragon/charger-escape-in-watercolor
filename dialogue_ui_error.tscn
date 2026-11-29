@@ -71,4 +71,4 @@ text = "lorem ipsum dolor sit amet die katze tritt die treppe krumm alle meine e
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="VA" type="AudioStreamPlayer" parent="."]

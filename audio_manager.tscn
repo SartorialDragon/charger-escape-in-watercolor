@@ -16,12 +16,11 @@
 [ext_resource type="AudioStream" uid="uid://cw8wmc08x2wup" path="res://Music/MusicFinal/Rage Idea.mp3" id="13_rfos7"]
 [ext_resource type="AudioStream" uid="uid://ctuytvwif53t8" path="res://Music/MusicFinal/Ending.mp3" id="14_o2ba0"]
 
-[node name="AudioManager" type="Node" node_paths=PackedStringArray("music", "sfx", "va")]
+[node name="AudioManager" type="Node" node_paths=PackedStringArray("music", "sfx")]
 process_mode = 3
 script = ExtResource("1_jisk1")
 music = NodePath("Music")
 sfx = NodePath("SFX")
-va = NodePath("VA")
 
 [node name="Music" type="Node" parent="."]
 
@@ -112,8 +111,3 @@ parameters/looping = true
 
 [node name="SFX" type="AudioStreamPlayer" parent="SFX"]
 bus = &"SFX"
-
-[node name="VA" type="Node" parent="."]
-
-[node name="VA" type="AudioStreamPlayer" parent="VA"]
-bus = &"VA"

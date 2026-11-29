@@ -5,7 +5,7 @@ var target_position = Vector2()
 
 func _ready():
 	Global.visit_clue.connect(move_to)
-	#Global.hint_needed.connect(give_hint)
+	Global.hint_needed.connect(give_hint)
 	Global.hint_done.connect(hide_hint)
 	await get_tree().create_timer(0.01).timeout # this could use refactoring, without timer the variable is not set right yet
 	position = Global.player_start_position
@@ -17,19 +17,19 @@ func _physics_process(delta: float) -> void:
 
 		
 	
-#func give_hint(pos):
-	#match pos:
-		#"Echo":
-			#$HintParticles.position = Vector2(-13, -11)
-		#"Sight":
-			#$HintParticles.position = Vector2(-64, -70)
-		#"Scent":
-			#$HintParticles.position = Vector2(25, -111)
-		#"Hearing":
-			#$HintParticles.position = Vector2(-17, -128)
-		#_:
-			#$HintParticles.position = Vector2(0, 0)
-	#$HintParticles.emitting = true
+func give_hint(pos):
+	match pos:
+		"Echo":
+			$HintParticles.position = Vector2(-13, -11)
+		"Sight":
+			$HintParticles.position = Vector2(-64, -70)
+		"Scent":
+			$HintParticles.position = Vector2(25, -111)
+		"Hearing":
+			$HintParticles.position = Vector2(-17, -128)
+		_:
+			$HintParticles.position = Vector2(0, 0)
+	$HintParticles.emitting = true
 	
 	
 func hide_hint(pos):
@@ -58,12 +58,17 @@ func change_position():
 func _on_texture_button_pressed() -> void:
 	if not Global.clues_interacted["E4"]:
 		$Senses.show()
-	#await get_tree().create_timer(2).timeout
-	#if not Global.clues_interacted["Sight"] and $Senses.visible:
-		#give_hint("Sight")
-		#Global.clues_interacted["Sight"] = true
-	#else:	
-		#Global.hint_done.emit("Echo")
+		Global.hint_done.emit("Echo")
+		if not Global.clues_discovered["TutorialOpenEyes"]:
+			var dialogue = "res://Dialogue/50_open_eyes.tres"
+			DialogueManager.start_dialogue(dialogue, 0)
+			await DialogueManager.dialogue_ended
+			if not Global.clues_discovered["Sight"] and $Senses.visible:
+				await get_tree().create_timer(5).timeout
+				if not Global.clues_discovered["Sight"] and $Senses.visible:
+					give_hint("Sight")
+					Global.clues_discovered["Sight"] = true
+			
 	
 	
 func _on_sprite_frame_changed():

@@ -808,10 +808,8 @@ stream = ExtResource("14_bs3hf")
 volume_db = -7.2
 bus = &"SFX"
 
-[node name="VAAudio" type="AudioStreamPlayer" parent="."]
-unique_name_in_owner = true
-stream = ExtResource("14_bs3hf")
-bus = &"VA"
+[node name="HintTimer" type="Timer" parent="."]
+wait_time = 60.0
 
 [connection signal="pressed" from="BackgroundLayers/Parallax2D2/RockCluster/RockCluster0" to="." method="_on_rock_cluster_0_pressed"]
 [connection signal="pressed" from="BackgroundLayers/Parallax2D2/RockCluster/RockCluster1" to="." method="_on_rock_cluster_1_pressed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=4 format=3 uid="uid://c8mlrn3krde3v"]
+
+[ext_resource type="Script" path="res://dialogue_line.gd" id="1_hydyy"]
+[ext_resource type="Resource" uid="uid://cq66bu5omxc73" path="res://Dialogue/49.tres" id="2_0wrsk"]
+[ext_resource type="Script" path="res://dialogue_data.gd" id="3_46lbh"]
+
+[resource]
+script = ExtResource("3_46lbh")
+id = "49"
+lines = Array[ExtResource("1_hydyy")]([ExtResource("2_0wrsk")])
+start_id = "49"

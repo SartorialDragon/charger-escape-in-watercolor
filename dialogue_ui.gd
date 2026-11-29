@@ -4,7 +4,8 @@ extends CanvasLayer
 @onready var memory_panel: TextureRect = $Panel/DialoguePanel/MemoryPanel
 @onready var speaker_label: Label = %SpeakerLabel
 @onready var text_label: Label = %TextLabel
-@onready var va_audio: AudioStreamPlayer = %VAAudio
+@onready var va_audio: AudioStreamPlayer = $VA
+
 
 
 
@@ -27,19 +28,25 @@ func _on_line(line: DialogueLine) -> void:
 	memory_panel.texture = line.image
 	speaker_label.text = line.speaker
 	text_label.text = line.text
-	if Global.voice_volume > 0:
-		var bus_index = AudioServer.get_bus_index("Music")
-		for n in 10:
-			AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - n)
-			await get_tree().create_timer(0.01).timeout
-		va_audio.stream = line.vc_file
-		va_audio.play()
+	if line.vc_file != null:
+		if Global.voice_volume > 0:
+			var bus_index = AudioServer.get_bus_index("Music")
+			for n in 10:
+				AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - n)
+				await get_tree().create_timer(0.01).timeout
+			
+			va_audio.stream = line.vc_file
+			DialogueManager.voice_is_active = true
+			va_audio.play()
    
 
 func _on_ended(current_data) -> void:
 	clue_dialogue.visible = false
 	if va_audio.playing:
 		await va_audio.finished
+		DialogueManager.voice_is_active = false
+	else:
+		DialogueManager.voice_is_active = false
 	var bus_index = AudioServer.get_bus_index("Music")
 	for n in 10:
 		AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - 10 + n)

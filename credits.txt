@@ -5,6 +5,7 @@ Credits:
 	Story Design: Artemisia, Nichelbichel, SartorialDragon
 	Script Writing: Artemisia
 	Voiceacting: Artemisia
+	Soundtrack: Nichelbichel
 	
 	Tutorials Coding:
 		Dialogue System: https://codingquests.io/blog/godot-4-dialogue-system-tutorial

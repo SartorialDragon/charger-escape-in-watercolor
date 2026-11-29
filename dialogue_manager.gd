@@ -12,6 +12,7 @@ signal error_dialogue_started(file: NodePath, type: int)
 var current_data: DialogueData
 var current_line: DialogueLine
 var is_active: bool = false
+var voice_is_active: bool = false
 
 func start_dialogue(file: NodePath, type: int) -> void:
 	if ResourceLoader.exists(file):

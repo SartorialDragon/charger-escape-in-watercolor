@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://ch7dghvwbv0tg"]
+[gd_scene load_steps=43 format=3 uid="uid://ch7dghvwbv0tg"]
 
 [ext_resource type="Script" uid="uid://dqutkp0apf7pd" path="res://environment_2.gd" id="1_3181v"]
 [ext_resource type="Texture2D" uid="uid://2uyx8lhu2v2p" path="res://ArtAssets/environment 2 sky.png" id="2_826ab"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://udo7h7wxm53v" path="res://ArtAssets/e2 mane.png" id="10_jb611"]
 [ext_resource type="AudioStream" uid="uid://cjwn6xxe34xxq" path="res://SFX/freesound_community-rock-destroy-6409.mp3" id="13_yjv7e"]
 [ext_resource type="Texture2D" uid="uid://dneua5ud5kb6c" path="res://ArtAssets/environment 2 foreground.png" id="14_voe02"]
+[ext_resource type="Script" uid="uid://bxed0bqff31g1" path="res://bitmap.gd" id="15_n14x3"]
 [ext_resource type="Texture2D" uid="uid://ct3jnmhpc2rgh" path="res://ArtAssets/smoke cloud.png" id="17_6krrs"]
 [ext_resource type="Texture2D" uid="uid://bc02qu77cmk05" path="res://ArtAssets/smoke cloud_.png" id="17_trxam"]
 [ext_resource type="PackedScene" uid="uid://bgccahtq54157" path="res://dialogue_ui_error.tscn" id="19_jb611"]
@@ -446,15 +447,16 @@ stretch_mode = 0
 
 [node name="Tree1" type="TextureButton" parent="BackgroundLayers/Parallax2D2" groups=["interactables", "smell"]]
 unique_name_in_owner = true
-offset_left = 2776.0
-offset_top = 422.0
-offset_right = 3043.294
-offset_bottom = 622.3478
+offset_left = 2803.0
+offset_top = 503.0
+offset_right = 3070.294
+offset_bottom = 639.0386
 scale = Vector2(1.1953125, 1.6171875)
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("9_3mwvo")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
+script = ExtResource("15_n14x3")
 
 [node name="TreeParticles1" type="CPUParticles2D" parent="BackgroundLayers/Parallax2D2/Tree1"]
 unique_name_in_owner = true
@@ -476,16 +478,17 @@ color = Color(0.53, 0.53, 0.53, 0.5568628)
 
 [node name="Tree2" type="TextureButton" parent="BackgroundLayers/Parallax2D2" groups=["interactables", "smell"]]
 unique_name_in_owner = true
-offset_left = 2905.0
-offset_top = 564.0
-offset_right = 3172.294
-offset_bottom = 764.34784
+offset_left = 2891.0
+offset_top = 634.0
+offset_right = 3182.5554
+offset_bottom = 785.4977
 scale = Vector2(1.1953125, 1.6171875)
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("9_3mwvo")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
 flip_h = true
+script = ExtResource("15_n14x3")
 
 [node name="TreeParticles2" type="CPUParticles2D" parent="BackgroundLayers/Parallax2D2/Tree2"]
 unique_name_in_owner = true
@@ -507,15 +510,16 @@ color = Color(0.53, 0.53, 0.53, 0.5568628)
 
 [node name="Tree3" type="TextureButton" parent="BackgroundLayers/Parallax2D2" groups=["interactables", "smell"]]
 unique_name_in_owner = true
-offset_left = 2859.0002
-offset_top = 735.0
-offset_right = 3126.2942
-offset_bottom = 935.34784
+offset_left = 2864.0
+offset_top = 808.0
+offset_right = 3126.2744
+offset_bottom = 940.3285
 scale = Vector2(1.1953125, 1.6171875)
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("9_3mwvo")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
+script = ExtResource("15_n14x3")
 
 [node name="TreeParticles3" type="CPUParticles2D" parent="BackgroundLayers/Parallax2D2/Tree3"]
 unique_name_in_owner = true
@@ -813,10 +817,8 @@ stream = ExtResource("13_yjv7e")
 volume_db = -10.455
 bus = &"SFX"
 
-[node name="VAAudio" type="AudioStreamPlayer" parent="."]
-unique_name_in_owner = true
-stream = ExtResource("13_yjv7e")
-bus = &"VA"
+[node name="HintTimer" type="Timer" parent="."]
+wait_time = 30.0
 
 [connection signal="pressed" from="BackgroundLayers/Parallax2D2/Tree0" to="." method="_on_tree_0_pressed"]
 [connection signal="pressed" from="BackgroundLayers/Parallax2D2/Tree0Mane" to="." method="_on_mane_hair_pressed"]

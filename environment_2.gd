@@ -44,6 +44,8 @@ func _ready():
 	Global.player_start_position = Vector2(400, 750)
 	Global.sense_mode_changed.connect(sense_change)
 	Global.close_menu.connect(show_menu_button)
+	Global.idle_started.connect(start_hintsystem)
+	Global.idle_stopped.connect(reset_hintsystem)
 	Global.clues_interacted["GetUp"] = true
 	Global.current_sense = Global.senses.SEE
 	_on_see_button_pressed()
@@ -187,7 +189,7 @@ func _on_tree_2_pressed() -> void:
 
 func _on_tree_3_pressed() -> void:
 	_on_tree_pressed(%Tree3, %TreeParticles3)
-	
+
 
 func _on_tree_pressed(tree, particle):
 	if Global.player_POI_position != Global.POIs.TREES:
@@ -395,3 +397,17 @@ func update_sense():
 	for n in clues_on_screen:
 		if clues_discovered[n.name]:
 			n.show()
+
+
+func start_hintsystem():
+	$HintTimer.start()
+	await $HintTimer.timeout
+	hint_system()
+
+
+func reset_hintsystem():
+	$HintTimer.stop()
+	
+	
+func hint_system():
+	Global.hint_needed.emit("Echo")
