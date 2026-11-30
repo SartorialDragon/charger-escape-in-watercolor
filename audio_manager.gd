@@ -17,6 +17,9 @@ func _ready() -> void:
 
 func play_music(audio_name: String, from_position: float):
 	new_music_stream = music.get_node(audio_name)
+	if new_music_stream == active_music_stream:
+		print("they're the same picture")
+		return
 	if music.get_node(audio_name) == null:
 		return
 	#print("New: ", new_music_stream)
@@ -46,7 +49,6 @@ func fade_out_music():
 			#await get_tree().create_timer(0.01).timeout
 	active_music_stream.stop()
 	active_music_stream = null
-	#print("old music is dead")
 	
 
 func fade_in_music():

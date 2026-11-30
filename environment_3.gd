@@ -43,6 +43,7 @@ func _ready():
 	Global.idle_stopped.connect(reset_hintsystem)
 	#Global.music_volume_changed.connect(on_music_volume_changed)
 	Global.clues_interacted["GetUp"] = true
+	Global.clues_discovered["TutorialOpenEyes"] = true
 	Global.current_sense = Global.senses.SEE
 	if OS.has_feature("web"):
 		$Workaround.show()

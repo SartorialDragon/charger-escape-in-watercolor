@@ -22,6 +22,8 @@ func _ready() -> void:
 func _on_started(_data: DialogueData) -> void:
 	clue_dialogue.visible = true
 	%AdvanceDialogueButton.grab_focus()
+	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		%AdvanceDialogueButton.text = " TAP "
 
 
 func _on_line(line: DialogueLine) -> void:
