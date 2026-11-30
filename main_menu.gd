@@ -27,25 +27,25 @@ func _on_menu_button_pressed() -> void:
 
 func open_menu():
 	$SFX.play()
-	for n in 75:
-		$MainPanel.position.x += 9
+	for n in 56:
+		$MainPanel.position.x += 12
 		await get_tree().create_timer(0.00001).timeout
 
 
 func open_settings_panel():
 	if $RightPanel.position.x > 1414:
 		$SFX.play()
-	for n in 75:
+	for n in 58:
 		if $RightPanel.position.x > 1414:
-			$RightPanel.position.x -= 16
+			$RightPanel.position.x -= 24
 			await get_tree().create_timer(0.00001).timeout
 
 
 func close_menu():
 	$SFX.play()
-	for n in 75:
-		$MainPanel.position.x -= 9
-		$RightPanel.position.x += 16
+	for n in 56:
+		$MainPanel.position.x -= 12
+		$RightPanel.position.x += 24
 		await get_tree().create_timer(0.00001).timeout
 	queue_free()
 	
@@ -53,9 +53,9 @@ func close_menu():
 func close_settings_panel():
 	if $RightPanel.position.x < 2614.0:
 		$SFX.play()
-	for n in 75:
+	for n in 58:
 		if $RightPanel.position.x < 2614.0:
-			$RightPanel.position.x += 16
+			$RightPanel.position.x += 24
 			await get_tree().create_timer(0.00001).timeout
 	%SettingsPanel.hide()
 	%QuitPanel.hide()

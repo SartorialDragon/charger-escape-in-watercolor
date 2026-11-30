@@ -19,9 +19,9 @@ signal sfx_volume_changed
 
 
 var master_volume: float = 1.0
-var music_volume: float = 0.9
+var music_volume: float = 1.0
 var voice_volume: float = 1.5
-var sfx_volume: float = 0.7
+var sfx_volume: float = 0.8
 
 var speed = 330
 

@@ -47,6 +47,7 @@ func _ready():
 	Global.idle_started.connect(start_hintsystem)
 	Global.idle_stopped.connect(reset_hintsystem)
 	Global.clues_interacted["GetUp"] = true
+	Global.clues_discovered["TutorialOpenEyes"] = true
 	Global.current_sense = Global.senses.SEE
 	_on_see_button_pressed()
 	await get_tree().create_timer(1).timeout

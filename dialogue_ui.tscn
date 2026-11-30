@@ -83,10 +83,9 @@ scale = Vector2(1.040005, 1.040005)
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_2x5cq")
 theme_override_font_sizes/font_size = 42
-text = " SPACE > "
+text = " SPACE "
 
 [node name="VA" type="AudioStreamPlayer" parent="."]
-volume_db = 5.0
 bus = &"VA"
 
 [connection signal="pressed" from="AdvanceDialogueButton" to="." method="_on_advance_dialogue_button_pressed"]
