@@ -77,7 +77,7 @@ func show_menu():
 	
 
 func start_game():
-	AudioManager.fade_out_music()
+	#AudioManager.fade_out_music()
 	await get_tree().create_timer(1).timeout
 	# fade music audio when sound settings implemented
 	$SwitchScreen.show()

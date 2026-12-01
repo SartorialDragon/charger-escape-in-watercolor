@@ -9,7 +9,6 @@ extends CanvasLayer
 
 
 
-
 func _ready() -> void:
 	clue_dialogue.visible = false
 	DialogueManager.dialogue_started.connect(_on_started)
@@ -33,11 +32,18 @@ func _on_line(line: DialogueLine) -> void:
 	if line.vc_file != null:
 		if Global.voice_volume > 0:
 			var bus_index = AudioServer.get_bus_index("Music")
+			var value = Global.music_volume
 			for n in 10:
-				AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - n)
+				value -= 0.05
+				AudioServer.set_bus_volume_db(bus_index, linear_to_db(max(value, 0)))
 				await get_tree().create_timer(0.01).timeout
 			if line.id == "20" or line.id == "45":
-				AudioServer.set_bus_volume_db(bus_index, linear_to_db(0))
+				while value > 0:
+					if value < 0:
+						break
+					value -= 0.05
+					AudioServer.set_bus_volume_db(bus_index, linear_to_db(max(value, 0)))
+					await get_tree().create_timer(0.01).timeout
 			va_audio.stream = line.vc_file
 			DialogueManager.voice_is_active = true
 			va_audio.play()
@@ -51,10 +57,14 @@ func _on_ended(current_data) -> void:
 	else:
 		DialogueManager.voice_is_active = false
 	var bus_index = AudioServer.get_bus_index("Music")
-	AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - 10)
-	for n in 10:
-		AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - 10 + n)
+	var value = AudioServer.get_bus_volume_linear(bus_index)
+	while value < Global.music_volume:
+		if value > 2:
+			break
+		value += 0.05
+		AudioServer.set_bus_volume_db(bus_index, linear_to_db(min(value, Global.music_volume)))
 		await get_tree().create_timer(0.01).timeout
+	
 
 
 # not needed because the UI button now grabs the focus anyway and this would double the input
