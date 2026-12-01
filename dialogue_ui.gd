@@ -36,7 +36,8 @@ func _on_line(line: DialogueLine) -> void:
 			for n in 10:
 				AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - n)
 				await get_tree().create_timer(0.01).timeout
-			
+			if line.id == "20" or line.id == "45":
+				AudioServer.set_bus_volume_db(bus_index, linear_to_db(0))
 			va_audio.stream = line.vc_file
 			DialogueManager.voice_is_active = true
 			va_audio.play()
@@ -50,9 +51,11 @@ func _on_ended(current_data) -> void:
 	else:
 		DialogueManager.voice_is_active = false
 	var bus_index = AudioServer.get_bus_index("Music")
+	AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - 10)
 	for n in 10:
 		AudioServer.set_bus_volume_db(bus_index, linear_to_db(Global.music_volume) - 10 + n)
 		await get_tree().create_timer(0.01).timeout
+
 
 # not needed because the UI button now grabs the focus anyway and this would double the input
 # might be needed because if the sense buttons grab focus, it's a problem BUG
