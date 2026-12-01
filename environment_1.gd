@@ -99,6 +99,7 @@ func start_game():
 		await get_tree().create_timer(0.001).timeout
 	if DialogueManager.is_active:
 		await DialogueManager.dialogue_ended
+	# turn off smoke effect
 	if OS.has_feature("web"):
 		$SwitchScreen/Panel/Workaround.hide()
 		$SwitchScreen/Panel/Workaround/AnimationPlayer.stop()
