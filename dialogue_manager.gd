@@ -15,6 +15,7 @@ var is_active: bool = false
 var voice_is_active: bool = false
 
 
+
 func start_dialogue(file: NodePath, type: int) -> void:
 	if ResourceLoader.exists(file):
 		current_data = ResourceLoader.load(file)
