@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dr46usx23b5y2"
+path="res://.godot/imported/E1 sense clue.ogg-b873b50a8c5ca65fb2d4930d18b3ca31.oggvorbisstr"
+
+[deps]
+
+source_file="res://Dialogue/VA/E1 sense clue.ogg"
+dest_files=["res://.godot/imported/E1 sense clue.ogg-b873b50a8c5ca65fb2d4930d18b3ca31.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

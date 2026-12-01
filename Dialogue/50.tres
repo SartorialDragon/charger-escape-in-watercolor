@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="DialogueLine" load_steps=2 format=3 uid="uid://dfduoqvih1x04"]
+[gd_resource type="Resource" script_class="DialogueLine" load_steps=3 format=3 uid="uid://dfduoqvih1x04"]
 
 [ext_resource type="Script" path="res://dialogue_line.gd" id="1_kkwtc"]
+[ext_resource type="AudioStream" uid="uid://dr46usx23b5y2" path="res://Dialogue/VA/E1 sense clue.ogg" id="2_i55d1"]
 
 [resource]
 script = ExtResource("1_kkwtc")
 id = "50"
 speaker = "Echo"
 text = "I woke. I only had myself as a tool to survive. First, I knew I needed to open my eyes."
+vc_file = ExtResource("2_i55d1")

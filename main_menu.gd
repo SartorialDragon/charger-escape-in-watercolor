@@ -13,7 +13,7 @@ func _ready() -> void:
 		%ContinueButton.show()
 	if Global.clues_interacted["Credits"]:
 		%StartButton.hide()
-		%ontinueButton.hide()
+		%ContinueButton.hide()
 	%MasterSlider.value = Global.master_volume
 	%MusicSlider.value = Global.music_volume
 	%VoiceSlider.value = Global.voice_volume

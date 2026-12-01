@@ -4,7 +4,7 @@ Credits:
 	Artwork: Artemisia, Nichelbichel
 	Story Design: Artemisia, Nichelbichel, SartorialDragon
 	Script Writing: Artemisia
-	Voiceacting: Artemisia
+	Voice Acting: Artemisia
 	Soundtrack: Nichelbichel
 	
 	Tutorials Coding:
@@ -20,6 +20,7 @@ Credits:
 		
 	Music:
 		Pokemon Insurgence Theme by https://mrsinger186.bandcamp.com/, edited by Nichelbichel. Thank you to Matt for letting us use this!
+		Music score: https://musescore.com/user/3168916/scores/5219499?srsltid=AYCX9vJw8lT5eKK1Cu3p-gjWqTf7aRNBybIz3NAKL6qZKsxjSFXVxlWn
 			
 	Custom Cursors:
 		by Zeno (https://soundcloud.com/z_e_n_o)
