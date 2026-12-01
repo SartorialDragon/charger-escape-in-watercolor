@@ -238,6 +238,7 @@ func cutscene_grief():
 	if not OS.has_feature("web"):
 		show_menu_button()
 	
+	
 func next_slide(path, line):
 	if path != null:
 		%StillImage.texture = load(path)

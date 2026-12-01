@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cvjktw7pollc7"
+path="res://.godot/imported/E2 Hearing_loud.ogg-24ec0e5adc7d91f9dd03a5444ef2d94d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/MusicFinal/E2 Hearing_loud.ogg"
+dest_files=["res://.godot/imported/E2 Hearing_loud.ogg-24ec0e5adc7d91f9dd03a5444ef2d94d.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

@@ -26,6 +26,7 @@ func _on_menu_button_pressed() -> void:
 
 
 func open_menu():
+	#AudioManager.play_music("MainMenu", 0.0)
 	$SFX.play()
 	for n in 56:
 		$MainPanel.position.x += 12
@@ -42,6 +43,7 @@ func open_settings_panel():
 
 
 func close_menu():
+	#AudioManager.fade_out_music()
 	$SFX.play()
 	for n in 56:
 		$MainPanel.position.x -= 12

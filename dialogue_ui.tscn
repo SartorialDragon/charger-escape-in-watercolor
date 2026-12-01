@@ -86,6 +86,7 @@ theme_override_font_sizes/font_size = 42
 text = " SPACE "
 
 [node name="VA" type="AudioStreamPlayer" parent="."]
+volume_db = 10.0
 bus = &"VA"
 
 [connection signal="pressed" from="AdvanceDialogueButton" to="." method="_on_advance_dialogue_button_pressed"]

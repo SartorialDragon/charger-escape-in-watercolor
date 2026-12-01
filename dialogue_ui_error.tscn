@@ -72,4 +72,5 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="VA" type="AudioStreamPlayer" parent="."]
+volume_db = 10.0
 bus = &"VA"
