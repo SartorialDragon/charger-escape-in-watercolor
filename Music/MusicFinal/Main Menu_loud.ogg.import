@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cpjv7l3yorqur"
+path="res://.godot/imported/Main Menu_loud.ogg-f4a1f7679b2a0842c5f7242bc854fe78.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/MusicFinal/Main Menu_loud.ogg"
+dest_files=["res://.godot/imported/Main Menu_loud.ogg-f4a1f7679b2a0842c5f7242bc854fe78.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

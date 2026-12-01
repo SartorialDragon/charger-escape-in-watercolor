@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b4eu4d5ellg8f"
+path="res://.godot/imported/E3 Don't Give Up_loud.ogg-f575c5ebbee9e4eec072ccdb768eb088.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/MusicFinal/E3 Don't Give Up_loud.ogg"
+dest_files=["res://.godot/imported/E3 Don't Give Up_loud.ogg-f575c5ebbee9e4eec072ccdb768eb088.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

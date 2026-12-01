@@ -11,10 +11,7 @@ var clues_on_screen: Array = []
 @onready var player_horse: CharacterBody2D = %PlayerHorse
 
 
-#var horse_offset
-#var hoofprint_spacing = 85
-#var last_print_position = Vector2(0,0)
-#var new_poi: Node
+
 
 # this means the clue has been discovered in sense mode or through solving other clues!
 var clues_discovered = { # key needs to be identical with node name
@@ -47,8 +44,8 @@ func _ready():
 	Global.close_menu.connect(show_menu_button)
 	Global.idle_started.connect(start_hintsystem)
 	Global.idle_stopped.connect(reset_hintsystem)
-	#Global.music_volume_changed.connect(on_music_volume_changed)
 	_on_hear_button_pressed()
+	play_soundtrack("MainMenu")
 	show_menu()
 	
 	
@@ -77,6 +74,7 @@ func show_menu():
 	
 
 func start_game():
+	AudioManager.fade_out_music()
 	await get_tree().create_timer(1).timeout
 	# fade music audio when sound settings implemented
 	$SwitchScreen.show()
@@ -99,12 +97,14 @@ func start_game():
 		await get_tree().create_timer(0.001).timeout
 	if DialogueManager.is_active:
 		await DialogueManager.dialogue_ended
+	# turn off smoke effect
 	if OS.has_feature("web"):
 		$SwitchScreen/Panel/Workaround.hide()
 		$SwitchScreen/Panel/Workaround/AnimationPlayer.stop()
 	else:
 		$SwitchScreen/Panel/SmokeParticles.emitting = false
 		$SwitchScreen/Panel/SmokeParticles.visible = false
+	play_soundtrack("E1 Hear")
 	# screen brightens
 	A = 1.0
 	for n in 10:

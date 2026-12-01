@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://6qwlg0vvfc21"
+path="res://.godot/imported/E2 Seeing v2_loud.ogg-18975ee4b186357bca6c597707ad5813.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/MusicFinal/E2 Seeing v2_loud.ogg"
+dest_files=["res://.godot/imported/E2 Seeing v2_loud.ogg-18975ee4b186357bca6c597707ad5813.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
